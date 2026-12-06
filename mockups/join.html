@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taco_gaming — Join mockup</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f4f4; color: #222; font-family: Arial, sans-serif; line-height: 1.5; }
+    .page { max-width: 1100px; margin: 0 auto; background: #fff; }
+    header, main, footer { padding-left: 6%; padding-right: 6%; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; padding-bottom: 22px; border-bottom: 1px solid #aaa; }
+    .brand { font-size: 1.25rem; font-weight: bold; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nav-item, .action { display: inline-block; padding: 9px 18px; border: 1px solid #888; background: #eee; font-size: .9rem; }
+    main { padding-top: 48px; padding-bottom: 48px; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 12px; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.1; }
+    h2 { margin-bottom: 12px; font-size: 1.7rem; }
+    p { color: #555; }
+    .content { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; margin-top: 32px; align-items: start; }
+    .panel { padding: 28px; border: 1px solid #bbb; background: #f8f8f8; }
+    .field { margin-top: 20px; }
+    .field-label { margin-bottom: 6px; font-weight: bold; }
+    .placeholder { min-height: 44px; padding: 10px 12px; border: 1px dashed #999; background: #eee; color: #666; }
+    .message { min-height: 140px; }
+    .action { margin-top: 20px; }
+    .info-box { min-height: 140px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 24px; border-top: 1px solid #aaa; color: #666; font-size: .9rem; }
+    @media (max-width: 700px) {
+      header, footer { align-items: flex-start; flex-direction: column; }
+      .content { grid-template-columns: 1fr; }
+      main { padding-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Taco_gaming</div>
+      <nav aria-label="Page placeholders">
+        <span class="nav-item">Home</span>
+        <span class="nav-item">Projects</span>
+        <span class="nav-item">Join</span>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Join Taco_gaming</h1>
+      <p>Send a message or application to ask about joining the club.</p>
+
+      <div class="content">
+        <section class="panel">
+          <h2>Get in touch</h2>
+          <p>Message or application placeholder</p>
+          <div class="field">
+            <div class="field-label">Name</div>
+            <div class="placeholder">Name placeholder</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Contact information</div>
+            <div class="placeholder">Contact information placeholder</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Message</div>
+            <div class="placeholder message">Message placeholder</div>
+          </div>
+          <span class="action">Send message</span>
+        </section>
+
+        <section class="panel">
+          <h2>Joining information</h2>
+          <div class="placeholder info-box">Club and joining details placeholder</div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>Taco_gaming</span>
+      <span>Contact information placeholder</span>
+    </footer>
+  </div>
+</body>
+</html>

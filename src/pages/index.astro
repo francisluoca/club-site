@@ -1,4 +1,10 @@
 ---
+const tacos = Array.from({ length: 24 }, (_, index) => ({
+	left: (index + 0.5) * 100 / 24,
+	duration: 6 + (index * 7 % 9) / 2,
+	delay: -(index * 13 % 31) / 3,
+	size: 1.5 + (index * 3 % 7) / 4,
+}));
 ---
 
 <html lang="en">
@@ -8,9 +14,80 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Taco_gaming</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<input type="checkbox" id="pause-rain" />
+		<label for="pause-rain">Pause taco rain</label>
+		<div class="taco-rain" aria-hidden="true">
+			{tacos.map(({ left, duration, delay, size }) => (
+				<span style={`--left: ${left}%; --duration: ${duration}s; --delay: ${delay}s; --size: ${size}rem`}>🌮</span>
+			))}
+		</div>
+		<main>
+			<h1>Taco_gaming</h1>
+			<p>We’re a gaming club that plays a variety of video games and shares what we do in them.</p>
+		</main>
 	</body>
 </html>
+
+<style>
+	body {
+		margin: 0;
+		padding: 1rem;
+		background: #fff8ec;
+		color: #2e1b12;
+		font-family: system-ui, sans-serif;
+	}
+
+	main {
+		position: relative;
+		width: fit-content;
+		margin: 18vh auto 0;
+		padding: 1.5rem;
+		border-radius: 1rem;
+		background: #fff8ec;
+		text-align: center;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(2rem, 8vw, 4rem);
+	}
+
+	.taco-rain {
+		position: fixed;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.taco-rain span {
+		position: absolute;
+		top: -4rem;
+		left: var(--left);
+		font-size: var(--size);
+		animation: fall var(--duration) linear var(--delay) infinite;
+	}
+
+	#pause-rain, label {
+		position: relative;
+		z-index: 1;
+		background: #fff8ec;
+	}
+
+	#pause-rain:checked ~ .taco-rain span {
+		animation-play-state: paused;
+	}
+
+	@keyframes fall {
+		from { transform: translateX(-50%) rotate(-30deg); }
+		to { transform: translate(-50%, calc(100vh + 5rem)) rotate(330deg); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.taco-rain, #pause-rain, label {
+			display: none;
+		}
+	}
+</style>
